@@ -1,0 +1,379 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  compact?: boolean;
+}
+
+const { variant = 'dark', compact = false } = Astro.props;
+
+const badges = [
+  {
+    icon: 'star',
+    label: '4.9',
+    sub: '100 Google Reviews',
+    stars: 5,
+  },
+  {
+    icon: 'shield',
+    label: '$5M Insured',
+    sub: 'Liability Coverage',
+  },
+  {
+    icon: 'medal',
+    label: 'Shingle Certified',
+    sub: 'Premium Manufacturer',
+  },
+  {
+    icon: 'medal',
+    label: 'Membrane Applicator',
+    sub: 'Authorized',
+  },
+  {
+    icon: 'hard-hat',
+    label: 'Fully Insured',
+    sub: 'Safety Certified',
+  },
+  {
+    icon: 'doc',
+    label: 'Written Warranty',
+    sub: 'On Every Job',
+  },
+];
+---
+
+<div
+  class={`trust-row trust-row--${variant}${compact ? ' trust-row--compact' : ''}`}
+  role="list"
+  aria-label="Credentials and certifications"
+>
+  {badges.map((badge, i) => (
+    <div
+      class={`trust-badge trust-badge--${badge.icon}`}
+      role="listitem"
+      style={`--delay: ${i * 80}ms`}
+    >
+      <span class="trust-badge__icon" aria-hidden="true">
+
+        {badge.icon === 'star' && (
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 1.5 12.47 6.6l5.53.8-4 3.9.95 5.5L10 14.25 5.05 16.7 6 11.2l-4-3.9 5.53-.8L10 1.5z"/>
+          </svg>
+        )}
+        {badge.icon === 'shield' && (
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M10 2 3 5v5.5c0 4 3 7 7 8 4-1 7-4 7-8V5L10 2z"/>
+            <path d="M7.5 10.5 9.2 12l3.3-3.5" stroke-linecap="round"/>
+          </svg>
+        )}
+        {badge.icon === 'medal' && (
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="12" r="5.5"/>
+            <path d="M7.5 12l2 2 3-3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 6.5 5.5 3h9L13 6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        )}
+        {badge.icon === 'hard-hat' && (
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3.5 13.5h13" stroke-linecap="round"/>
+            <path d="M5.5 13.5v-3a4.5 4.5 0 0 1 9 0v3" stroke-linecap="round"/>
+            <path d="M10 5V3" stroke-linecap="round"/>
+            <path d="M2.5 15.5h15" stroke-linecap="round"/>
+          </svg>
+        )}
+        {badge.icon === 'doc' && (
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="4" y="2" width="12" height="16" rx="1.5"/>
+            <path d="M7 7h6M7 10.5h6M7 14h3.5" stroke-linecap="round"/>
+          </svg>
+        )}
+
+      </span>
+
+      <span class="trust-badge__text">
+        {badge.icon === 'star' ? (
+          <>
+            <span class="trust-badge__rating">
+              <strong class="trust-badge__rating-number">{badge.label}</strong>
+              <span class="trust-badge__stars" aria-hidden="true">★★★★★</span>
+            </span>
+            <span class="trust-badge__sub">{badge.sub}</span>
+          </>
+        ) : (
+          <>
+            <strong class="trust-badge__label">{badge.label}</strong>
+            {badge.sub && <span class="trust-badge__sub">{badge.sub}</span>}
+          </>
+        )}
+      </span>
+    </div>
+  ))}
+</div>
+
+<style>
+  /* ── Row container ── */
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1px;
+    overflow: hidden;
+  }
+
+  .trust-row--dark {
+    background: rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .trust-row--light {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* ── Individual badge ── */
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    flex: 1 1 160px;
+
+    /* Staggered entrance */
+    animation: badge-in 420ms var(--delay, 0ms) both ease-out;
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .trust-row--dark .trust-badge {
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    transition: background var(--transition-fast);
+  }
+
+  .trust-row--dark .trust-badge:last-child {
+    border-right: none;
+  }
+
+  .trust-row--dark .trust-badge:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .trust-row--light .trust-badge {
+    border-right: 1px solid var(--color-border);
+    background: var(--color-white);
+    transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .trust-row--light .trust-badge:last-child {
+    border-right: none;
+  }
+
+  .trust-row--light .trust-badge:hover {
+    background: var(--color-bg-alt);
+  }
+
+  /* ── Icon ── */
+  .trust-badge__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+  }
+
+  .trust-badge:hover .trust-badge__icon {
+    transform: scale(1.1);
+  }
+
+  .trust-row--dark .trust-badge__icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+  }
+
+  /* Star badge gets accent colour icon in dark */
+  .trust-row--dark .trust-badge--star .trust-badge__icon {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .trust-row--light .trust-badge__icon {
+    background: var(--color-bg-alt);
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+  }
+
+  .trust-row--light .trust-badge--star .trust-badge__icon {
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+  }
+
+  /* ── Text ── */
+  .trust-badge__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.2;
+    min-width: 0;
+  }
+
+  /* Rating badge — big number + inline stars */
+  .trust-badge__rating {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .trust-badge__rating-number {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .trust-row--dark .trust-badge__rating-number {
+    color: var(--color-white);
+  }
+
+  .trust-row--light .trust-badge__rating-number {
+    color: var(--color-text);
+  }
+
+  .trust-badge__stars {
+    font-size: var(--text-xs);
+    letter-spacing: 1px;
+    color: var(--color-accent);
+  }
+
+  /* Standard label */
+  .trust-badge__label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .trust-row--dark .trust-badge__label {
+    color: var(--color-white);
+  }
+
+  .trust-row--light .trust-badge__label {
+    color: var(--color-text);
+  }
+
+  /* Sub-label */
+  .trust-badge__sub {
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .trust-row--dark .trust-badge__sub {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .trust-row--light .trust-badge__sub {
+    color: var(--color-text-muted);
+  }
+
+  /* ── Compact variant ── */
+  .trust-row--compact .trust-badge {
+    padding: var(--space-3) var(--space-4);
+    flex-basis: 120px;
+  }
+
+  .trust-row--compact .trust-badge__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .trust-row--compact .trust-badge__rating-number {
+    font-size: var(--text-lg);
+  }
+
+  /* ── Responsive ── */
+
+  /* Mobile: 2-column wrap */
+  @media (max-width: 639px) {
+    .trust-badge {
+      flex-basis: calc(50% - 1px);
+      flex-grow: 0;
+    }
+
+    /* On mobile the gap-1px grid needs explicit borders */
+    .trust-row--dark .trust-badge:nth-child(2n) {
+      border-right: none;
+    }
+
+    .trust-row--light .trust-badge:nth-child(2n) {
+      border-right: none;
+    }
+
+    .trust-badge:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+  }
+
+  /* Tablet+: single row */
+  @media (min-width: 640px) {
+    .trust-row {
+      flex-wrap: nowrap;
+    }
+
+    .trust-badge {
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .trust-badge__rating {
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .trust-badge__sub {
+      white-space: normal;
+      text-align: center;
+    }
+
+    .trust-badge__label {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
+  /* Desktop: restore horizontal badge layout, bigger padding */
+  @media (min-width: 1024px) {
+    .trust-badge {
+      flex-direction: row;
+      align-items: center;
+      text-align: left;
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .trust-badge__rating {
+      flex-direction: row;
+      align-items: baseline;
+    }
+
+    .trust-badge__sub,
+    .trust-badge__label {
+      white-space: nowrap;
+      text-align: left;
+    }
+  }
+</style>

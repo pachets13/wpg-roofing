@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "shingle-roofing",
+    "name": "Shingle Roofing",
+    "navLabel": "Shingle Roofing",
+    "heroImage": "roofing-work-winnipeg.jpg",
+    "cardImage": "shingle-installation.jpg",
+    "shortDescription": "Premium Shingle Manufacturer certified. Built for seasonal extremes with a 50-year non-prorated warranty.",
+    "heroHeadline": "Shingle Roofing Built for Your Home",
+    "heroSubhead": "Premium Shingle Manufacturer certified — that's the top 1% of roofing contractors in North America. Every installation is backed by a written workmanship warranty.",
+    "intro": "When you're choosing a shingle roof, the certification behind the contractor matters as much as the shingles themselves. WPG Roofing is Premium Shingle Manufacturer certified — a designation held by fewer than 1% of roofing contractors across North America. It's what qualifies your home for the 4-Star Manufacturer Warranty, the strongest residential roofing warranty available.",
+    "trustCheckmarks": [
+      "In business since 2015",
+      "Fully Insured",
+      "Licensed & Insured",
+      "Written Workmanship Warranty"
+    ],
+    "whatsIncluded": {
+      "headline": "What's Included in a Shingle Roof Replacement",
+      "items": [
+        "Complete tear-off and debris removal",
+        "Roof deck inspection — repairs made before anything goes on top",
+        "Ice & water shield installed at eaves, valleys, and penetrations",
+        "Synthetic underlayment over the full deck",
+        "Premium shingle installation to manufacturer spec",
+        "Proper attic ventilation assessment and installation",
+        "Full site cleanup — your property left the way we found it",
+        "Written workmanship warranty on completion"
+      ]
+    },
+    "certificationSection": {
+      "headline": "Premium Shingle Manufacturer Certified",
+      "body": "The Premium Shingle Manufacturer certification is the highest contractor designation available — earned, not bought. It requires documented installation training, ongoing quality review, and is held by fewer than 1% of North American roofing contractors. It's the credential that unlocks the 4-Star Manufacturer Warranty for your home.",
+      "logoFile": "certainteed-shinglemaster.png"
+    },
+    "warrantySection": {
+      "headline": "4-Star Manufacturer Warranty Coverage",
+      "items": [
+        "100% materials coverage — no depreciation",
+        "100% labour coverage",
+        "Tear-off and disposal included in warranty claims",
+        "Non-prorated coverage for up to 50 years",
+        "Wind resistance up to 130 mph",
+        "Fully transferable to the next homeowner"
+      ]
+    },
+    "systemComponents": {
+      "headline": "The Complete Premium Roof System",
+      "items": [
+        {
+          "name": "Shingles",
+          "description": "Premium shingles engineered for seasonal UV, freeze-thaw cycles, and high wind."
+        },
+        {
+          "name": "Starter Shingles",
+          "description": "Purpose-built starter course for proper sealing at the eave — eliminates the gaps that lead to blow-offs."
+        },
+        {
+          "name": "Ventilation",
+          "description": "Balanced intake and exhaust ventilation — critical for preventing ice dams and extending shingle life."
+        },
+        {
+          "name": "Waterproofing Underlayment",
+          "description": "Ice & water shield at all vulnerable zones — eaves, valleys, skylights, and penetrations."
+        },
+        {
+          "name": "Water-Resistant Underlayment",
+          "description": "Synthetic underlayment across the full deck — the last line of defense under the shingles."
+        },
+        {
+          "name": "Hip & Ridge Caps",
+          "description": "Matching hip and ridge caps for a finished look and critical protection at the roof's highest exposure points."
+        }
+      ]
+    },
+    "warningSigns": {
+      "headline": "Signs Your Shingle Roof Needs Attention",
+      "intro": "Not sure if you need a repair or a full replacement? We'll tell you honestly. Free assessment, no pressure.",
+      "items": [
+        "Shingles curling, cupping, or buckling",
+        "Granule loss visible in gutters or downspouts",
+        "Bare or blistered patches on the roof surface",
+        "Daylight visible through the attic",
+        "Water stains on ceilings or interior walls",
+        "Ice dams forming at the eaves in winter",
+        "Sagging or soft spots when walking on the roof",
+        "Roof is 20+ years old"
+      ]
+    }
+  },
+  {
+    "slug": "flat-roofing",
+    "name": "Flat Roofing",
+    "navLabel": "Flat Roofing",
+    "heroImage": "flat-torch-fire_orig.jpg",
+    "cardImage": "flat-roofing-rounded_orig.jpg",
+    "shortDescription": "Authorized Membrane Applicator for residential and commercial flat roofs. SBS modified bitumen built for regional freeze-thaw cycles.",
+    "heroHeadline": "Flat Roofing Built to Last",
+    "heroSubhead": "WPG Roofing is an Authorized Membrane Applicator — the gold standard for SBS modified bitumen flat roofing in your area. Residential and commercial. $5M liability insured.",
+    "intro": "Flat roofing in your area demands a system engineered for the extremes — not just rain, but freeze-thaw cycles, ice load, and UV degradation that would destroy a lesser membrane in a few seasons. WPG Roofing uses a premium SBS modified bitumen system, installed by an Authorized Membrane Applicator, to deliver flat roofs that hold up for decades.",
+    "trustCheckmarks": [
+      "In business since 2015",
+      "Fully Insured",
+      "Licensed & Insured",
+      "Written Workmanship Warranty"
+    ],
+    "whatsIncluded": {
+      "headline": "What's Included in a Flat Roof Replacement",
+      "items": [
+        "Complete tear-off of existing membrane and insulation",
+        "Deck inspection and structural repairs before installation begins",
+        "Vapour barrier installation",
+        "Rigid insulation for thermal performance",
+        "SBS base sheet installation",
+        "SBS cap sheet installation — torch-applied or cold-applied to spec",
+        "All flashings and terminations detailed and sealed",
+        "Written workmanship warranty on completion"
+      ]
+    },
+    "certificationSection": {
+      "headline": "Authorized Membrane Applicator",
+      "body": "Premium Membrane Manufacturer is one of the world's leading manufacturers of SBS modified bitumen roofing membranes. The authorized applicator designation means WPG Roofing's crew has completed the manufacturer's installation training program and meets the quality standards required to install systems under full manufacturer warranty. Not every roofing contractor qualifies.",
+      "logoFile": "soprema-authorized.png"
+    },
+    "warrantySection": {
+      "headline": "Manufacturer Warranty Coverage",
+      "items": [
+        "100% materials coverage — membrane defects covered",
+        "100% labour coverage through workmanship warranty",
+        "Flashings and terminations included",
+        "Coverage for both residential and commercial installations",
+        "Transferable to next property owner",
+        "Backed by the manufacturer's guarantee"
+      ]
+    },
+    "systemComponents": {
+      "headline": "The Complete Premium Flat Roofing System",
+      "items": [
+        {
+          "name": "SBS Cap Sheet",
+          "description": "The top membrane layer — UV-resistant, flexible in cold temperatures, and the primary waterproofing surface."
+        },
+        {
+          "name": "Rigid Insulation",
+          "description": "High-density insulation board that provides thermal resistance and a stable base for the membrane system."
+        },
+        {
+          "name": "SBS Base Sheet",
+          "description": "The reinforced base layer that bonds to the deck and provides the foundation for the cap sheet above."
+        },
+        {
+          "name": "Drainage & Slope",
+          "description": "Tapered insulation or crickets installed where needed to ensure positive drainage — no standing water."
+        },
+        {
+          "name": "Vapour Barrier",
+          "description": "Installed directly on the deck to prevent warm interior air from condensing inside the roof assembly."
+        },
+        {
+          "name": "Flashings & Terminations",
+          "description": "All perimeters, penetrations, drains, and transitions detailed and sealed — the most failure-prone areas, done properly."
+        }
+      ]
+    },
+    "warningSigns": {
+      "headline": "Signs Your Flat Roof Needs Attention",
+      "intro": "Catch a flat roof problem early and a repair may be all you need. Ignore it and a small blister becomes a full replacement. We'll give you a straight answer.",
+      "items": [
+        "Standing water remaining 48+ hours after rain",
+        "Bubbles or blisters in the membrane surface",
+        "Cracks, splits, or open seams in the membrane",
+        "Membrane pulling away from walls or flashings",
+        "Water stains on interior ceilings below the roof",
+        "Granule loss on the cap sheet surface",
+        "Roof is 15–20+ years old",
+        "Recent extreme hail event"
+      ]
+    },
+    "commercialNote": "WPG Roofing handles both residential and commercial flat roofing. Our $5M liability insurance and full coverage mean commercial property managers can engage us with confidence."
+  },
+  {
+    "slug": "eavestrough",
+    "name": "Eavestrough",
+    "navLabel": "Eavestrough",
+    "heroImage": "eaves3.jpg",
+    "cardImage": "service-eavestrough.jpg",
+    "shortDescription": "Seamless aluminum eavestrough custom-fabricated on site. Available with the Premium Continuous Hanger System.",
+    "heroHeadline": "Seamless Eavestrough Built for Every Season",
+    "heroSubhead": "Custom-fabricated on site. No seams, no joints, no leak points. Available with the Premium Continuous Hanger System — the strongest eavestrough installation available.",
+    "intro": "Sectional eavestrough is the industry default because it's cheap and fast to install. It's also the reason so many homes deal with leaking joints, sagging sections, and ice-backed blockages every spring. WPG Roofing installs seamless 5\" aluminum eavestrough, custom-fabricated on your property — no seams except at corners and downspouts.",
+    "trustCheckmarks": [
+      "Seamless — custom fabricated on site",
+      "5\" aluminum profile",
+      "20-year finish warranty",
+      "Written workmanship warranty"
+    ],
+    "upsellSection": {
+      "headline": "Upgrade: Premium Continuous Hanger System",
+      "body": "The Premium Continuous Hanger System isn't just a gutter guard — it's a structural upgrade. The continuous hanger supports the eavestrough along its full length instead of at isolated spike points, which eliminates sagging and separation over time. The integrated micro-mesh screen keeps out debris while draining up to 755mm of rain per hour.",
+      "features": [
+        {
+          "name": "Strength",
+          "description": "Continuous hanger support eliminates the sag and nail-pull failures of traditional spike-and-ferrule installations."
+        },
+        {
+          "name": "Snow & Ice",
+          "description": "Engineered for regional winters — handles snow load and ice without deforming or pulling away from the fascia."
+        },
+        {
+          "name": "Debris Protection",
+          "description": "Micro-mesh screen filters out leaves, needles, and debris. Rated for 755mm/hour drainage — more than any regional storm will deliver."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "soffit-fascia",
+    "name": "Soffit & Fascia",
+    "navLabel": "Soffit & Fascia",
+    "heroImage": "siding-soffit-fascia-eavestrough-new-exterior-modern.jpg",
+    "cardImage": "gutter-fascia-soffit-rounded_orig.jpg",
+    "shortDescription": "Aluminum soffit and fascia — durable, low-maintenance, and critical for attic ventilation and ice dam prevention.",
+    "heroHeadline": "Soffit & Fascia That Protects Your Roof",
+    "heroSubhead": "Aluminum soffit and fascia installed right does two jobs: it makes your home look sharp, and it keeps your attic healthy — reducing ice dams, preventing moisture damage, and lasting decades.",
+    "intro": "Soffit and fascia don't get talked about much, but they're working hard every day. The soffit ventilates your attic — critical in winter for preventing ice dams and moisture buildup. The fascia closes off the roofline and carries the eavestrough load. When either fails, you're looking at rot, pest intrusion, and an attic that can't breathe.",
+    "trustCheckmarks": [
+      "In business since 2015",
+      "Fully Insured",
+      "Licensed & Insured",
+      "Written Workmanship Warranty"
+    ]
+  },
+  {
+    "slug": "siding",
+    "name": "Siding",
+    "navLabel": "Siding",
+    "heroImage": "james-hardie-siding-headingley-front-evening.jpg",
+    "cardImage": "james-hardie-siding-headingley-full-view-autumn.jpg",
+    "shortDescription": "Premium fiber cement and vinyl siding — durable, insulating, and maintenance-free.",
+    "heroHeadline": "Siding That Stands Up to Every Season",
+    "heroSubhead": "Premium fiber cement and vinyl siding — both engineered for your regional climate. Installed by a crew that's been doing exterior work since 2015.",
+    "intro": "Siding is your home's first line of defense against the elements — UV in summer, freeze-thaw in spring and fall, and sustained cold all winter. WPG Roofing installs both premium fiber cement siding and premium vinyl siding, chosen for the longevity and performance that regional conditions demand.",
+    "trustCheckmarks": [
+      "In business since 2015",
+      "Fully Insured",
+      "Licensed & Insured",
+      "Written Workmanship Warranty"
+    ],
+    "productLines": [
+      {
+        "name": "Premium Fiber Cement Siding",
+        "description": "Fiber cement siding engineered for durability. Fire-resistant, rot-resistant, and warrantied for decades. Holds paint better than wood, resists hail and storm impact, and is one of the most eco-friendly siding options available.",
+        "features": ["50-year non-prorated warranty", "Fire and impact resistant", "Rot and pest resistant", "Engineered for extreme climates", "Multiple profile and trim options"]
+      },
+      {
+        "name": "Vinyl Siding",
+        "description": "The practical, cost-effective option that doesn't compromise on performance. Modern vinyl siding is insulated, low-maintenance, and available in a range of profiles and colors — with none of the painting, rotting, or warping issues of older vinyl or wood products.",
+        "features": ["Insulated options for improved thermal performance", "Wide color and profile selection", "Maintenance-free — no painting ever", "Impact and weather resistant", "Cost-effective for full exterior refreshes"]
+      }
+    ]
+  },
+  {
+    "slug": "hail-storm",
+    "name": "Hail & Storm Claims",
+    "navLabel": "Hail & Storm",
+    "heroImage": "storm-damaged-roof.jpg",
+    "cardImage": "service-storm-damage-circle.jpg",
+    "shortDescription": "WPG Roofing documents storm and hail damage, supports your insurance claim, and restores your roof fast.",
+    "heroHeadline": "Storm or Hail Damage? We've Got You Covered.",
+    "heroSubhead": "Don't wait. Storm damage gets worse fast, and insurance claims have deadlines. WPG Roofing inspects, documents all damage, and supports your claim from start to finish.",
+    "intro": "A hail storm or severe wind event can damage a roof without it being obvious from the ground. What looks like a few dents on the shingles can mean compromised granule coverage, cracked tabs, and a membrane that will fail within two or three seasons. The time to act is right after the storm — not when the ceiling starts leaking.",
+    "trustCheckmarks": [
+      "Free no-obligation inspection",
+      "Photo documentation of all damage",
+      "Insurance claim support",
+      "Written workmanship warranty on all work"
+    ],
+    "processSteps": [
+      {
+        "step": 1,
+        "headline": "Free Roof Inspection",
+        "body": "We come out at no charge and inspect your roof thoroughly — not a cursory look from the driveway. We identify and document every area of damage."
+      },
+      {
+        "step": 2,
+        "headline": "Damage Documentation",
+        "body": "We photograph all damage in detail. This report is yours to keep and use however you need it — including submitting it to your insurance provider."
+      },
+      {
+        "step": 3,
+        "headline": "Insurance Claim Support",
+        "body": "We work alongside your insurance process — not against it. We can answer the adjuster's questions, clarify the scope of damage, and help make sure nothing gets missed."
+      },
+      {
+        "step": 4,
+        "headline": "Repair or Replacement",
+        "body": "Once the claim is approved, we complete the work to the same standard as any other WPG Roofing job — with a written workmanship warranty on every project."
+      }
+    ],
+    "urgencyNote": "Insurance claims for storm damage typically have a filing window — often 12 months from the event, sometimes less. The sooner you document, the stronger your claim."
+  }
+]

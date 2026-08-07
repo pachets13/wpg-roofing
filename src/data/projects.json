@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "imageFile": "roof-replacement-transcona-winnipeg.jpg",
+    "alt": "Shingle roof replacement in Riverside",
+    "neighborhood": "Riverside",
+    "service": "shingle-roofing"
+  },
+  {
+    "id": 2,
+    "imageFile": "roofing-00112.jpg",
+    "alt": "Completed shingle roofing project in Oakwood",
+    "neighborhood": "Oakwood",
+    "service": "shingle-roofing"
+  },
+  {
+    "id": 3,
+    "imageFile": "roofing-00113.jpg",
+    "alt": "Roof replacement in Maple Heights",
+    "neighborhood": "Maple Heights",
+    "service": "shingle-roofing"
+  },
+  {
+    "id": 4,
+    "imageFile": "roofing-00116.jpg",
+    "alt": "Completed roofing project — Birchwood",
+    "neighborhood": "Birchwood",
+    "service": "shingle-roofing"
+  },
+  {
+    "id": 5,
+    "imageFile": "james-hardie-siding-headingley-full-view-autumn.jpg",
+    "alt": "Premium fiber cement siding installation in Cedar Grove",
+    "neighborhood": "Cedar Grove",
+    "service": "siding"
+  },
+  {
+    "id": 6,
+    "imageFile": "james-hardie-siding-headingley-porch-closeup.jpg",
+    "alt": "Fiber cement siding detail — porch and trim, Cedar Grove",
+    "neighborhood": "Cedar Grove",
+    "service": "siding"
+  },
+  {
+    "id": 7,
+    "imageFile": "vinyl-shake-siding-st-andrews.jpg",
+    "alt": "Vinyl shake siding replacement in Riverside",
+    "neighborhood": "Riverside",
+    "service": "siding"
+  },
+  {
+    "id": 8,
+    "imageFile": "vinyl-siding-navy-blue-craftsman-front.jpg",
+    "alt": "Navy blue vinyl siding on craftsman-style home",
+    "neighborhood": "Riverside",
+    "service": "siding"
+  },
+  {
+    "id": 9,
+    "imageFile": "dji-0189-orig.jpg",
+    "alt": "Aerial view of completed roofing project",
+    "neighborhood": "Maple Heights",
+    "service": "shingle-roofing"
+  },
+  {
+    "id": 10,
+    "imageFile": "roofing-00117.jpg",
+    "alt": "Completed roof installation — Oakwood",
+    "neighborhood": "Oakwood",
+    "service": "shingle-roofing"
+  }
+]

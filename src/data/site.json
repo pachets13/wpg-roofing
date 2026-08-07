@@ -1,0 +1,21 @@
+{
+  "companyName": "WPG Roofing",
+  "phone": "555-0100",
+  "phoneHref": "tel:5555550100",
+  "address": {
+    "street": "123 Main Street",
+    "city": "Anytown",
+    "province": "ST",
+    "postal": "00000",
+    "full": "123 Main Street, Anytown, ST 00000"
+  },
+  "hours": "Monday–Friday, 8:00 AM – 6:00 PM",
+  "tagline": "Built for every season.",
+  "foundedYear": 2015,
+  "email": "hello@example.com",
+  "social": {
+    "facebook": "",
+    "instagram": ""
+  },
+  "formspreeId": "TODO_REPLACE_WITH_FORMSPREE_ID"
+}

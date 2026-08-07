@@ -1,0 +1,69 @@
+---
+interface Props {
+  headline: string;
+  items: string[];
+  intro?: string;
+  columns?: 1 | 2;
+  background?: 'white' | 'alt';
+}
+
+const {
+  headline,
+  items,
+  intro,
+  columns = 1,
+  background = 'white',
+} = Astro.props;
+---
+
+<section class={`checklist-section checklist-section--bg-${background}`}>
+  <div class="container">
+    <h2 class="checklist-section__headline">{headline}</h2>
+    {intro && <p class="checklist-section__intro">{intro}</p>}
+    <ul
+      class={`checklist checklist-section__list${columns === 2 ? ' checklist-section__list--two-col' : ''}`}
+      role="list"
+    >
+      {items.map(item => (
+        <li class="checklist__item">
+          <span class="checklist__icon" aria-hidden="true">✓</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .checklist-section {
+    padding-block: var(--space-16);
+  }
+
+  .checklist-section--bg-alt {
+    background: var(--color-bg-alt);
+  }
+
+  .checklist-section__headline {
+    margin-bottom: var(--space-6);
+  }
+
+  .checklist-section__intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: 680px;
+    line-height: var(--leading-relaxed);
+  }
+
+  .checklist-section__list--two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .checklist-section__list--two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,898 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBadgeRow from '../components/TrustBadgeRow.astro';
+import CTABlock from '../components/CTABlock.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+import stats from '../data/stats.json';
+import testimonials from '../data/testimonials.json';
+import projects from '../data/projects.json';
+
+const featuredProjects = projects.slice(0, 6);
+const featuredTestimonials = testimonials.slice(0, 3);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="WPG Roofing | Shingle, Flat & Exterior Specialists"
+  description="WPG Roofing — your trusted exterior specialists since 2015. Premium Shingle Manufacturer certified. Written workmanship warranty on every job. Call 555-0100."
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg" aria-hidden="true">
+      <img
+        src={`${import.meta.env.BASE_URL}/assets/images/hero-roofline.jpg`}
+        alt=""
+        class="hero__photo"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container hero__content">
+      <span class="eyebrow eyebrow--light">Since 2015 · Your Top-Rated Exterior Team</span>
+      <h1 class="hero__headline">Your #1<br>Exterior Specialists</h1>
+      <p class="hero__subhead">
+        Premium roofing, eavestrough, and siding — built for every season.
+        Written workmanship warranty on every job. No call centres. No shortcuts.
+      </p>
+      <div class="hero__actions">
+        <a href={`${base}/quote`} class="btn btn--primary btn--lg">Get My Free Quote →</a>
+        <a href={site.phoneHref} class="btn btn--secondary btn--lg">
+          Call or Text: {site.phone}
+        </a>
+      </div>
+    </div>
+    <TrustBadgeRow variant="dark" />
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICE STRIP
+  ═══════════════════════════════════════════════ -->
+  <nav class="service-strip" aria-label="Services quick navigation">
+    <div class="container service-strip__inner">
+      {services.map(s => (
+        <a href={`${base}/${s.slug}`} class="service-strip__item">
+          {s.navLabel}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT / WHY US
+  ═══════════════════════════════════════════════ -->
+  <section class="about section section--lg" aria-label="About WPG Roofing">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__copy reveal">
+          <span class="eyebrow">About WPG Roofing</span>
+          <h2>Local Craftsmen.<br>Not a Franchise.</h2>
+          <p class="lead">
+            WPG Roofing has been doing exterior work in your area since 2015.
+            We're not a call centre, not a franchise, and not a company that sends
+            a salesperson ahead of a crew. When you call us, you talk to someone
+            who knows roofing.
+          </p>
+          <p style="margin-top: var(--space-4); color: var(--color-text-muted); line-height: var(--leading-relaxed);">
+            We tell it like it is. If a repair will solve your problem, we'll say so.
+            If you need a replacement, we'll show you exactly why. No inflated scopes,
+            no pressure — and every job finished with a written workmanship warranty.
+          </p>
+          <a href={`${base}/why-us`} class="btn btn--outline" style="margin-top: var(--space-6);">
+            Why Choose WPG →
+          </a>
+        </div>
+
+        <!-- Crew photo -->
+        <div class="about__photo">
+          <img
+            src={`${import.meta.env.BASE_URL}/assets/images/crew-working-on-roof.jpg`}
+            alt="WPG Roofing crew at work on a home"
+            loading="lazy"
+            class="about__photo-img"
+          />
+        </div>
+
+        <!-- Stat counters -->
+        <div class="stats-grid" role="list" aria-label="Company stats">
+          {stats.map((stat, i) => (
+            <div class="stat-card reveal" style={`--delay: ${i * 90}ms`} role="listitem">
+              <span
+                class="stat-card__value"
+                data-target={stat.value}
+                data-suffix={stat.suffix ?? ''}
+                data-decimals={stat.decimals ?? 0}
+              >
+                {stat.decimals ? stat.value.toFixed(stat.decimals) : stat.value}{stat.suffix}
+              </span>
+              <span class="stat-card__label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Three pillars -->
+      <div class="pillars grid-3" role="list" aria-label="Our values">
+        {[
+          {
+            icon: '🤝',
+            headline: 'Honesty & Integrity',
+            body: 'We tell you what your roof actually needs — not what maximizes our invoice. Free assessment, no pressure.',
+          },
+          {
+            icon: '🏠',
+            headline: 'Built for Your Climate',
+            body: 'Every product we install is chosen for freeze-thaw cycles, ice dams, snow load, and seasonal UV. Generic doesn\'t cut it here.',
+          },
+          {
+            icon: '📄',
+            headline: 'Written Warranty',
+            body: 'Not a handshake. Not a verbal promise. A real written workmanship warranty on every single job we complete.',
+          },
+        ].map((pillar, i) => (
+          <div class="pillar reveal" style={`--delay: ${i * 100}ms`} role="listitem">
+            <span class="pillar__icon" aria-hidden="true">{pillar.icon}</span>
+            <h3 class="pillar__headline">{pillar.headline}</h3>
+            <p class="pillar__body">{pillar.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES GRID
+  ═══════════════════════════════════════════════ -->
+  <section class="services-section section" style="background: var(--color-bg-alt);" aria-label="Our services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2>Exterior Services</h2>
+        <p class="lead" style="max-width: 560px;">
+          From full roof replacements to eavestrough and siding — one crew, one warranty, one call.
+        </p>
+      </div>
+      <div class="services-grid" role="list">
+        {services.map((s, i) => (
+          <a href={`${base}/${s.slug}`} class="service-card reveal" style={`--delay: ${i * 70}ms`} role="listitem">
+            <div class="service-card__img" aria-hidden="true">
+              {(s as any).cardImage ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}/assets/images/${(s as any).cardImage}`}
+                  alt={s.navLabel}
+                  loading="lazy"
+                  class="service-card__photo"
+                />
+              ) : (
+                <span class="service-card__placeholder">{s.navLabel[0]}</span>
+              )}
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__name">{s.navLabel}</h3>
+              <p class="service-card__desc">{s.shortDescription}</p>
+              <span class="service-card__link">Learn More →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════════ -->
+  <section class="testimonials-section section" aria-label="Customer testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">What Clients Say</span>
+        <h2>4.9 Stars · 100 Google Reviews</h2>
+      </div>
+      <div class="testimonials-grid grid-3" role="list">
+        {featuredTestimonials.map((t, i) => (
+          <div class="testimonial-card reveal" style={`--delay: ${i * 100}ms`} role="listitem">
+            <div class="testimonial-card__stars" aria-label={`${t.rating} out of 5 stars`}>
+              {'★'.repeat(t.rating)}
+            </div>
+            <blockquote class="testimonial-card__text">
+              <p>{t.text}</p>
+            </blockquote>
+            <footer class="testimonial-card__footer">
+              <strong>{t.name}</strong>
+              <span>{t.neighborhood}</span>
+            </footer>
+          </div>
+        ))}
+      </div>
+      <div style="text-align: center; margin-top: var(--space-8);">
+        <a href={`${base}/testimonials`} class="btn btn--outline">See All Reviews →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       PROJECT GALLERY
+  ═══════════════════════════════════════════════ -->
+  <section class="projects-section section" style="background: var(--color-bg-alt);" aria-label="Recent projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Our Work</span>
+        <h2>Recent Projects</h2>
+      </div>
+      <div class="projects-grid" role="list" aria-label="Project photos">
+        {featuredProjects.map((p, i) => (
+          <div class="project-card reveal" style={`--delay: ${i * 60}ms`} role="listitem">
+            <button
+              class="project-card__btn"
+              data-lb-src={`${import.meta.env.BASE_URL}/assets/images/${p.imageFile}`}
+              data-lb-alt={p.alt}
+              data-lb-label={p.neighborhood}
+              aria-label={`View full image: ${p.neighborhood}`}
+            >
+              <div class="project-card__img">
+                <img
+                  src={`${import.meta.env.BASE_URL}/assets/images/${p.imageFile}`}
+                  alt={p.alt}
+                  loading="lazy"
+                  class="project-card__photo"
+                />
+              </div>
+              <span class="project-card__label">{p.neighborhood}</span>
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       LIGHTBOX
+  ═══════════════════════════════════════════════ -->
+  <div
+    class="lb"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    aria-hidden="true"
+  >
+    <button class="lb__backdrop" aria-label="Close image viewer" tabindex="-1"></button>
+    <div class="lb__frame">
+      <button class="lb__close" aria-label="Close image viewer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <img class="lb__img" src="" alt="" />
+      <p class="lb__caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       CTA
+  ═══════════════════════════════════════════════ -->
+  <CTABlock
+    headline="Ready to Get Started?"
+    subhead="Free assessment, no pressure, no obligation. We'll give you a straight answer about what your home needs."
+  />
+
+</BaseLayout>
+
+<style>
+  /* ── Hero entrance (page-load, CSS-only) ── */
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero .eyebrow    { animation: hero-fade-up 600ms ease-out   0ms both; }
+  .hero__headline   { animation: hero-fade-up 620ms ease-out 120ms both; }
+  .hero__subhead    { animation: hero-fade-up 600ms ease-out 260ms both; }
+  .hero__actions    { animation: hero-fade-up 580ms ease-out 400ms both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero .eyebrow,
+    .hero__headline,
+    .hero__subhead,
+    .hero__actions { animation: none; }
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #111;
+  }
+
+  .hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    opacity: 0.45;
+    display: block;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-24) var(--space-16);
+    max-width: 720px;
+  }
+
+  /* Override eyebrow--light inside the hero to full white */
+  .hero .eyebrow--light {
+    color: var(--color-white);
+    opacity: 0.9;
+    letter-spacing: var(--tracking-wider);
+  }
+
+  .hero__headline {
+    color: var(--color-white);
+    margin-bottom: var(--space-5);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+    letter-spacing: -0.03em;
+  }
+
+  .hero__subhead {
+    font-size: var(--text-lg);
+    color: var(--color-white);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+    max-width: 560px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (min-width: 480px) {
+    .hero__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* ── Service strip ── */
+  .service-strip {
+    background: var(--color-accent);
+  }
+
+  .service-strip__inner {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .service-strip__inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-strip__item {
+    flex-shrink: 0;
+    padding: var(--space-3) var(--space-5);
+    color: rgba(255,255,255,0.85);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .service-strip__item:last-child {
+    border-right: none;
+  }
+
+  .service-strip__item:hover {
+    background: rgba(255,255,255,0.12);
+    color: var(--color-white);
+  }
+
+  /* ── Section header ── */
+  .section-header {
+    margin-bottom: var(--space-10);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  /* ── About ── */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    margin-bottom: var(--space-16);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .about__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about__grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .about__photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--color-bg-alt);
+  }
+
+  .about__photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .about__photo:hover .about__photo-img {
+    transform: scale(1.03);
+  }
+
+  /* ── Stats ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .stat-card {
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    border: 1px solid var(--color-border);
+  }
+
+  .stat-card__value {
+    display: block;
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+  }
+
+  .stat-card__label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  /* ── Pillars ── */
+  .pillars {
+    padding-top: var(--space-2);
+  }
+
+  .pillar {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .pillar__icon {
+    font-size: var(--text-3xl);
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+
+  .pillar__headline {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+  }
+
+  .pillar__body {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Services grid ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 480px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  }
+
+  .service-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .service-card__img {
+    height: 180px;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .service-card__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover .service-card__photo {
+    transform: scale(1.05);
+  }
+
+  .service-card__placeholder {
+    font-size: var(--text-5xl);
+    font-weight: 900;
+    color: rgba(255,255,255,0.1);
+    text-transform: uppercase;
+  }
+
+  .service-card__body {
+    padding: var(--space-5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .service-card__name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .service-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    flex: 1;
+  }
+
+  .service-card__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-top: var(--space-2);
+  }
+
+  /* ── Testimonials ── */
+  .testimonials-grid {
+    gap: var(--space-5);
+  }
+
+  .testimonial-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .testimonial-card__stars {
+    color: var(--color-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 2px;
+  }
+
+  .testimonial-card__text p {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  .testimonial-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: auto;
+  }
+
+  .testimonial-card__footer strong {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+  }
+
+  .testimonial-card__footer span {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* ── Projects ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .project-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .project-card__img {
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    overflow: hidden;
+  }
+
+  .project-card__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover .project-card__photo {
+    transform: scale(1.06);
+  }
+
+  .project-card__placeholder {
+    font-size: var(--text-xs);
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: var(--space-2);
+  }
+
+  .project-card__label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: var(--color-white);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: var(--space-4) var(--space-3) var(--space-2);
+  }
+
+  /* ── Project card button trigger ── */
+  .project-card__btn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: zoom-in;
+    position: relative;
+    text-align: left;
+  }
+
+  .project-card__btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Lightbox ── */
+  .lb {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .lb[aria-hidden="false"] {
+    display: flex;
+  }
+
+  .lb__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    animation: lb-fade 220ms ease-out both;
+  }
+
+  @keyframes lb-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .lb__frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: min(92vw, 1080px);
+    animation: lb-scale 240ms cubic-bezier(0.34, 1.3, 0.64, 1) both;
+  }
+
+  @keyframes lb-scale {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .lb__img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  }
+
+  .lb__caption {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0;
+  }
+
+  .lb__close {
+    position: absolute;
+    top: calc(-1 * var(--space-10));
+    right: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    padding: 0;
+    transition: background var(--transition-fast);
+  }
+
+  .lb__close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .lb__close:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  // Stat counter animation — triggers when element scrolls into view
+  const counters = document.querySelectorAll<HTMLElement>('.stat-card__value');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        const target = parseFloat(el.dataset.target ?? '0');
+        const suffix = el.dataset.suffix ?? '';
+        const decimals = parseInt(el.dataset.decimals ?? '0');
+        const duration = 1500;
+        const start = performance.now();
+
+        function tick(now: number) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = (decimals ? current.toFixed(decimals) : Math.round(current).toString()) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  counters.forEach(c => observer.observe(c));
+
+  // ── Lightbox ──────────────────────────────────────
+  const lb        = document.getElementById('lightbox') as HTMLElement;
+  const lbImg     = lb.querySelector('.lb__img')     as HTMLImageElement;
+  const lbCaption = lb.querySelector('.lb__caption') as HTMLElement;
+  const lbClose   = lb.querySelector('.lb__close')   as HTMLButtonElement;
+  const lbBg      = lb.querySelector('.lb__backdrop') as HTMLButtonElement;
+  let lbTrigger: HTMLElement | null = null;
+
+  function openLb(src: string, alt: string, label: string, trigger: HTMLElement) {
+    lbImg.src = src;
+    lbImg.alt = alt;
+    lbCaption.textContent = label;
+    lb.setAttribute('aria-hidden', 'false');
+    lbTrigger = trigger;
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+
+  function closeLb() {
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.src = '';
+    document.body.style.overflow = '';
+    lbTrigger?.focus();
+    lbTrigger = null;
+  }
+
+  document.querySelectorAll<HTMLElement>('.project-card__btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openLb(
+        btn.dataset.lbSrc   ?? '',
+        btn.dataset.lbAlt   ?? '',
+        btn.dataset.lbLabel ?? '',
+        btn
+      );
+    });
+  });
+
+  lbClose.addEventListener('click', closeLb);
+  lbBg.addEventListener('click', closeLb);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lb.getAttribute('aria-hidden') === 'false') closeLb();
+  });
+</script>

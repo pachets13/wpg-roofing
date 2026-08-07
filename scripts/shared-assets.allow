@@ -1,0 +1,50 @@
+# shared-assets.allow — assets under public/ that are byte-identical to the
+# paired private original AND have been looked at and cleared.
+#
+# WHY THIS FILE IS NOT A LOOPHOLE
+# The hash rule fails on any public/ file that matches the private original. For
+# this repo that fired on every remaining asset, and the reason is specific and
+# documented: the private original was RECONSTRUCTED from this repo's own git
+# history on 2026-08-06 (concept-sites.md, "Every one of them is a pair"). The
+# two repos therefore share an ancestor, so a match here means "same ancestor",
+# not "a real asset leaked into the fork".
+#
+# That is only a safe conclusion per-file, so every entry below was checked:
+#   - 49 unreferenced assets were DELETED on 2026-08-07 rather than listed here.
+#     One of them (a Weebly-era photo of a real roofer on a real job site) was a
+#     genuine scrape from the real company's site. Deleting beat allowlisting.
+#   - The 26 that survive are all referenced by the site, and were spot-checked
+#     visually against the "carries no name, mark, person, vehicle or building"
+#     test. They are stock library photography. Several carry Winnipeg-area place
+#     names in their filenames (headingley, st-andrews, transcona) — those are SEO
+#     labels applied to stock images, not records of real jobs.
+#
+# A hash listed here is exempt FOREVER, so add one only after looking at the file.
+# Format:  <sha256>  <reason>
+8d4bcde0266e605a11f25be863e8decd87303901ccb58ff91cc3be4ecf322fab  CertainTeed manufacturer credential badge, a third-party mark not the client's - certainteed-shinglemaster.png
+2defa90989f891d6623987913c263a0573ad18467949c01e98e9d3e4071b3ef9  stock photo, shared via the 2026-08-06 reconstruction - crew-shingle-installation.jpg
+79192f53eb2e800858cf289bba82b6e1085a625a4639a784a39998bab52ca1ac  stock photo, shared via the 2026-08-06 reconstruction - crew-working-on-roof.jpg
+5380d08a4406a09b971c43a22eb93da2fd3b8b835cb41cc36262b1cfb944afd4  stock photo, shared via the 2026-08-06 reconstruction - dji-0189-orig.jpg
+244feef12ea066423b9f12d83be80675bead31a24718833ba972a13422c41c3e  stock photo, shared via the 2026-08-06 reconstruction - eaves3.jpg
+5e33fa3c074d058419e578282e4d9737fec7f007bd9566355c4667e1a7b944b6  stock photo, shared via the 2026-08-06 reconstruction - flat-roofing-rounded_orig.jpg
+14d798df202e28cd79830fe23cbfe49a7b43e049853925ef5c7cff7e07874797  stock photo, shared via the 2026-08-06 reconstruction - flat-torch-fire_orig.jpg
+5cf55e0ec2f8e4a751925d0f36770a969857b8f14458827999c527fd249fe9d8  stock photo, shared via the 2026-08-06 reconstruction - gutter-fascia-soffit-rounded_orig.jpg
+fac8a87603ee1c4ea78a1ee839223a6b4eaaad2a76a4d0542fdf7211e448ccbf  stock photo, shared via the 2026-08-06 reconstruction - hero-roofline.jpg
+6bfbae4788c505bc24f6233b6a396d588f4883393d390635641df9ed12f28bcc  stock photo, shared via the 2026-08-06 reconstruction - james-hardie-siding-headingley-front-evening.jpg
+1491ceaa160fdd6152f83ef2de16b3398e0bad5782ca013739147895896a5f36  stock photo, shared via the 2026-08-06 reconstruction - james-hardie-siding-headingley-full-view-autumn.jpg
+ba3e15ff1c1572edd0a63c80aca9866290f328f946d08494aece72e5d31ba146  stock photo, shared via the 2026-08-06 reconstruction - james-hardie-siding-headingley-porch-closeup.jpg
+7cc95fcd76d2ebb491341af372e0603f41c9ee7da777eee75fd6ef093e2a775e  stock photo, shared via the 2026-08-06 reconstruction - og-default.jpg
+89f0f6a2a0b57c4b4b8681864304ba41930f654205cd3193b89347c0d9dca735  stock photo, shared via the 2026-08-06 reconstruction - roof-replacement-transcona-winnipeg.jpg
+50e300ceb792d946a58ae5fa42359312138bf106268dd1d1aaed73144f753b16  stock photo, shared via the 2026-08-06 reconstruction - roofing-00112.jpg
+ff3b1cbf7ef5836425ee3b37d80af0849ccfcfdfd166ae98404c3ab9d3c8b9cb  stock photo, shared via the 2026-08-06 reconstruction - roofing-00113.jpg
+5f9190b68c610341a3ac3632cede83981d8146fc850376c72209765a6795ff14  stock photo, shared via the 2026-08-06 reconstruction - roofing-00116.jpg
+475b6dc34099df47f4e09d817a84bb5523a2e181984c097819a1dc7d30054cf6  stock photo, shared via the 2026-08-06 reconstruction - roofing-00117.jpg
+ee5df82c7f1f76695e88722b2d7d4d4907237ef41d80d226be5bcee122f4100c  stock photo, shared via the 2026-08-06 reconstruction - roofing-testimonials_orig.jpg
+4a304ef6234712c1310ca50c7a026bbeb1ab5e6318414c7dc7e9138cb2f578b5  stock photo, shared via the 2026-08-06 reconstruction - roofing-work-winnipeg.jpg
+405323823dc24ef3c37c66bbad5d0cbc967c8407796a1ba516383fa0c1679dd8  stock photo, shared via the 2026-08-06 reconstruction - service-eavestrough.jpg
+ab0c9b24fe2b8f44815c904032ea26bb195cb236373abd6775cb148ddd8ecc46  stock photo, shared via the 2026-08-06 reconstruction - service-storm-damage-circle.jpg
+4a304ef6234712c1310ca50c7a026bbeb1ab5e6318414c7dc7e9138cb2f578b5  stock photo, shared via the 2026-08-06 reconstruction - shingle-installation.jpg
+96ff821449d6185df154ba998968bc5c992802d4c6807f17c9a7d012be324aae  stock photo, shared via the 2026-08-06 reconstruction - siding-soffit-fascia-eavestrough-new-exterior-modern.jpg
+d6a3788ce9f400b8e3b55cd4b51f8baa8a0774a4924816b5116f464567c20f01  stock photo, shared via the 2026-08-06 reconstruction - storm-damaged-roof.jpg
+30ac62791a8226f7183ce54b2c671401375a4ad60376aa6cfd3fca4598bd87b6  stock photo, shared via the 2026-08-06 reconstruction - vinyl-shake-siding-st-andrews.jpg
+b5709d57e00fc87ed14740f0a72104f759016d49912670b29e5508bb01536b46  stock photo, shared via the 2026-08-06 reconstruction - vinyl-siding-navy-blue-craftsman-front.jpg

@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABlock from '../components/CTABlock.astro';
+import testimonials from '../data/testimonials.json';
+
+// TODO: Add more testimonials from Google reviews — ask client to provide 10–15 favorites.
+// Currently only 3 placeholder entries exist in src/data/testimonials.json.
+// The page will render whatever is in the file — add real reviews there to populate this page.
+---
+
+<BaseLayout
+  title="Customer Testimonials | WPG Roofing"
+  description="See what homeowners say about WPG Roofing. Honest reviews from real customers across your area."
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="testimonials-hero" aria-label="Page hero">
+    <div class="testimonials-hero__bg" aria-hidden="true">
+      <img
+        src={`${import.meta.env.BASE_URL}/assets/images/roofing-testimonials_orig.jpg`}
+        alt=""
+        class="testimonials-hero__photo"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container testimonials-hero__content">
+      <span class="eyebrow eyebrow--light">Real Reviews · Real Customers</span>
+      <h1 class="testimonials-hero__headline">What Our Customers Say</h1>
+      <p class="testimonials-hero__subhead">
+        4.9 stars across 100 Google reviews. Here's what our customers say about working with WPG Roofing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       TESTIMONIALS GRID
+  ═══════════════════════════════════════════════ -->
+  <section class="section section--lg testimonials-section" aria-label="Customer testimonials">
+    <div class="container">
+
+      {testimonials.length > 0 ? (
+        <div class="testimonials-grid" role="list">
+          {testimonials.map((t, i) => (
+            <article class="testimonial-card reveal" role="listitem" style={`--delay: ${i * 80}ms`}>
+              <div
+                class="testimonial-card__stars"
+                aria-label={`${t.rating} out of 5 stars`}
+              >
+                {'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}
+              </div>
+              <blockquote class="testimonial-card__quote">
+                <p>{t.text}</p>
+              </blockquote>
+              <footer class="testimonial-card__footer">
+                <strong class="testimonial-card__name">{t.name}</strong>
+                {t.neighborhood && (
+                  <span class="testimonial-card__location">{t.neighborhood}</span>
+                )}
+              </footer>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="no-testimonials">
+          Testimonials coming soon. In the meantime, find us on Google Reviews.
+        </p>
+      )}
+
+      <!-- Google review CTA -->
+      <div class="review-cta">
+        <p class="review-cta__text">
+          Had a great experience with WPG Roofing? We'd love to hear from you.
+        </p>
+        <a
+          href="#"
+          class="btn btn--outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Leave a Google Review →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CTA
+  ═══════════════════════════════════════════════ -->
+  <CTABlock
+    headline="Ready to Join Our Happy Customers?"
+    subhead="Free assessment, no pressure. We'll give you a straight answer about what your home needs."
+  />
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .testimonials-hero {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .testimonials-hero__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg-dark);
+    z-index: 0;
+  }
+
+  .testimonials-hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: 0.4;
+    display: block;
+  }
+
+  .testimonials-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-16) var(--space-12);
+    max-width: 640px;
+  }
+
+  .testimonials-hero__headline {
+    color: var(--color-white);
+    margin-bottom: var(--space-5);
+  }
+
+  .testimonials-hero__subhead {
+    font-size: var(--text-lg);
+    color: rgba(255,255,255,0.8);
+    line-height: var(--leading-relaxed);
+    max-width: 520px;
+  }
+
+  /* ── Testimonials grid ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-16);
+  }
+
+  @media (min-width: 640px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ── Testimonial card ── */
+  .testimonial-card {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .testimonial-card__stars {
+    color: var(--color-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 2px;
+  }
+
+  .testimonial-card__quote p {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  .testimonial-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonial-card__name {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .testimonial-card__location {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* ── Empty state ── */
+  .no-testimonials {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    text-align: center;
+    padding-block: var(--space-12);
+    margin-bottom: var(--space-10);
+  }
+
+  /* ── Google review CTA ── */
+  .review-cta {
+    text-align: center;
+    padding: var(--space-10) var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .review-cta__text {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 480px;
+  }
+</style>

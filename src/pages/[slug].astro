@@ -1,0 +1,637 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBadgeRow from '../components/TrustBadgeRow.astro';
+import CTABlock from '../components/CTABlock.astro';
+import ChecklistSection from '../components/ChecklistSection.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+
+export function getStaticPaths() {
+  return services.map(service => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+// Cast to any-keyed type to allow optional field access without TS errors on
+// fields that only exist on some service entries.
+type ServiceData = typeof services[number] & Record<string, unknown>;
+const svc = service as ServiceData;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title={`${service.name} | WPG Roofing`}
+  description={service.heroSubhead}
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg" aria-hidden="true">
+      {svc.heroImage && (
+        <img
+          src={`${import.meta.env.BASE_URL}/assets/images/${svc.heroImage}`}
+          alt=""
+          class="hero__photo"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
+    </div>
+    <div class="container hero__content">
+      <span class="eyebrow eyebrow--light">WPG Roofing · Built for Every Season</span>
+      <h1 class="hero__headline">{service.heroHeadline}</h1>
+      <p class="hero__subhead">{service.heroSubhead}</p>
+      <div class="hero__actions">
+        <a href={`${base}/quote`} class="btn btn--primary btn--lg">Get My Free Quote →</a>
+        <a href={site.phoneHref} class="btn btn--secondary btn--lg">
+          Call or Text: {site.phone}
+        </a>
+      </div>
+    </div>
+    <TrustBadgeRow variant="dark" />
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       TRUST CHECKMARKS
+  ═══════════════════════════════════════════════ -->
+  <section class="trust-checks" aria-label="Service highlights">
+    <div class="container">
+      <ul class="trust-checks__list" role="list">
+        {service.trustCheckmarks.map(item => (
+          <li class="trust-checks__item">
+            <span class="trust-checks__icon" aria-hidden="true">✓</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       INTRO
+  ═══════════════════════════════════════════════ -->
+  <section class="section section--lg intro-section" aria-label="Introduction">
+    <div class="container">
+      <p class="intro-section__text lead reveal">{service.intro}</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       WHAT'S INCLUDED
+  ═══════════════════════════════════════════════ -->
+  {svc.whatsIncluded && (
+    <ChecklistSection
+      headline={(svc.whatsIncluded as { headline: string; items: string[] }).headline}
+      items={(svc.whatsIncluded as { headline: string; items: string[] }).items}
+      background="alt"
+      columns={2}
+    />
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       CERTIFICATION
+  ═══════════════════════════════════════════════ -->
+  {svc.certificationSection && (
+    <section class="section cert-section" aria-label="Certification">
+      <div class="container">
+        <div class="cert-section__inner reveal">
+          <div class="cert-section__copy">
+            <h2>{(svc.certificationSection as { headline: string; body: string; logoFile: string }).headline}</h2>
+            <p class="lead" style="margin-top: var(--space-5);">
+              {(svc.certificationSection as { headline: string; body: string; logoFile: string }).body}
+            </p>
+          </div>
+          <div class="cert-section__logo">
+            {(svc.certificationSection as { headline: string; logoFile: string }).logoFile === 'certainteed-shinglemaster.png' ? (
+              <img
+                src={`${import.meta.env.BASE_URL}/assets/images/certainteed-shinglemaster.png`}
+                alt="Premium Shingle Manufacturer certification logo"
+                class="cert-logo-img"
+                loading="lazy"
+              />
+            ) : (
+              <div class="cert-logo-placeholder" aria-label={`${(svc.certificationSection as { headline: string }).headline} certification logo`}>
+                <span class="cert-logo-placeholder__text">
+                  {(svc.certificationSection as { headline: string }).headline}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       WARRANTY
+  ═══════════════════════════════════════════════ -->
+  {svc.warrantySection && (
+    <ChecklistSection
+      headline={(svc.warrantySection as { headline: string; items: string[] }).headline}
+      items={(svc.warrantySection as { headline: string; items: string[] }).items}
+      background="white"
+    />
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       SYSTEM COMPONENTS
+  ═══════════════════════════════════════════════ -->
+  {svc.systemComponents && (
+    <section class="section system-section" style="background: var(--color-bg-alt);" aria-label="System components">
+      <div class="container">
+        <h2 style="margin-bottom: var(--space-8);">
+          {(svc.systemComponents as { headline: string; items: { name: string; description: string }[] }).headline}
+        </h2>
+        <div class="components-grid" role="list">
+          {(svc.systemComponents as { headline: string; items: { name: string; description: string }[] }).items.map((comp, i) => (
+            <div class="component-card reveal" role="listitem" style={`--delay: ${i * 70}ms`}>
+              <h3 class="component-card__name">{comp.name}</h3>
+              <p class="component-card__desc">{comp.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       UPSELL (Eavestrough — T-Rex)
+  ═══════════════════════════════════════════════ -->
+  {svc.upsellSection && (
+    <section class="section upsell-section" aria-label={(svc.upsellSection as { headline: string }).headline}>
+      <div class="container">
+        <h2 style="margin-bottom: var(--space-5);">
+          {(svc.upsellSection as { headline: string; body: string; features: { name: string; description: string }[] }).headline}
+        </h2>
+        <p class="lead" style="margin-bottom: var(--space-10); max-width: 680px;">
+          {(svc.upsellSection as { headline: string; body: string; features: { name: string; description: string }[] }).body}
+        </p>
+        <div class="features-grid grid-3" role="list">
+          {(svc.upsellSection as { headline: string; body: string; features: { name: string; description: string }[] }).features.map(feat => (
+            <div class="feature-card" role="listitem">
+              <h3 class="feature-card__name">{feat.name}</h3>
+              <p class="feature-card__desc">{feat.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       PRODUCT LINES (Siding)
+  ═══════════════════════════════════════════════ -->
+  {svc.productLines && (
+    <section class="section product-section" style="background: var(--color-bg-alt);" aria-label="Product lines">
+      <div class="container">
+        <h2 style="margin-bottom: var(--space-10);">Our Siding Options</h2>
+        <div class="product-lines">
+          {(svc.productLines as { name: string; description: string; features: string[] }[]).map(product => (
+            <div class="product-line">
+              <h3 class="product-line__name">{product.name}</h3>
+              <p class="product-line__desc lead">{product.description}</p>
+              <ul class="checklist" role="list" style="margin-top: var(--space-5);">
+                {product.features.map(feat => (
+                  <li class="checklist__item">
+                    <span class="checklist__icon" aria-hidden="true">✓</span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       PROCESS STEPS (Hail & Storm)
+  ═══════════════════════════════════════════════ -->
+  {svc.processSteps && (
+    <section class="section process-section" aria-label="Our process">
+      <div class="container">
+        <h2 style="margin-bottom: var(--space-10);">Here's How We Help</h2>
+        <div class="process-steps" role="list">
+          {(svc.processSteps as { step: number; headline: string; body: string }[]).map((step, i) => (
+            <div class="process-step reveal" role="listitem" style={`--delay: ${i * 80}ms`}>
+              <div class="process-step__number" aria-hidden="true">{step.step}</div>
+              <div class="process-step__copy">
+                <h3 class="process-step__headline">{step.headline}</h3>
+                <p class="process-step__body">{step.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       WARNING SIGNS
+       Note: ChecklistSection uses ✓ icons. The ✗ variant
+       is a Phase 2 styling enhancement — requires a new
+       component prop or a separate component.
+  ═══════════════════════════════════════════════ -->
+  {svc.warningSigns && (
+    <ChecklistSection
+      headline={(svc.warningSigns as { headline: string; intro: string; items: string[] }).headline}
+      items={(svc.warningSigns as { headline: string; intro: string; items: string[] }).items}
+      intro={(svc.warningSigns as { headline: string; intro: string; items: string[] }).intro}
+      background="alt"
+      columns={2}
+    />
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       COMMERCIAL NOTE (Flat Roofing only)
+  ═══════════════════════════════════════════════ -->
+  {svc.commercialNote && (
+    <section class="section--sm commercial-note" aria-label="Commercial capabilities">
+      <div class="container">
+        <div class="callout-box reveal">
+          <p class="callout-box__text">{svc.commercialNote as string}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       URGENCY NOTE (Hail & Storm only)
+  ═══════════════════════════════════════════════ -->
+  {svc.urgencyNote && (
+    <section class="section--sm urgency-note" aria-label="Urgency notice">
+      <div class="container">
+        <div class="urgency-box reveal">
+          <span class="urgency-box__icon" aria-hidden="true">⚠</span>
+          <p class="urgency-box__text">{svc.urgencyNote as string}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════
+       CTA
+  ═══════════════════════════════════════════════ -->
+  <CTABlock
+    headline="Get a Free Assessment"
+    subhead="No pressure, no obligation. We'll give you a straight answer about what your home needs."
+  />
+
+</BaseLayout>
+
+<style>
+  /* ── Hero entrance (page-load, CSS-only) ── */
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero .eyebrow    { animation: hero-fade-up 600ms ease-out   0ms both; }
+  .hero__headline   { animation: hero-fade-up 620ms ease-out 120ms both; }
+  .hero__subhead    { animation: hero-fade-up 600ms ease-out 260ms both; }
+  .hero__actions    { animation: hero-fade-up 580ms ease-out 400ms both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero .eyebrow,
+    .hero__headline,
+    .hero__subhead,
+    .hero__actions { animation: none; }
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--color-bg-dark);
+  }
+
+  .hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    opacity: 0.4;
+    display: block;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-24) var(--space-16);
+    max-width: 720px;
+  }
+
+  @media (min-width: 768px) {
+    .hero__content {
+      height: 520px;
+      overflow: hidden;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__content {
+      height: 560px;
+    }
+  }
+
+  .hero__headline {
+    color: var(--color-white);
+    margin-bottom: var(--space-5);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+    letter-spacing: -0.03em;
+  }
+
+  .hero__subhead {
+    font-size: var(--text-lg);
+    color: var(--color-white);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+    max-width: 560px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (min-width: 480px) {
+    .hero__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* ── Trust checkmarks strip ── */
+  .trust-checks {
+    background: var(--color-accent);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-block: var(--space-5);
+  }
+
+  .trust-checks__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-8);
+    justify-content: center;
+  }
+
+  .trust-checks__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-white);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .trust-checks__icon {
+    color: var(--color-white);
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  /* ── Intro ── */
+  .intro-section__text {
+    max-width: 760px;
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Certification ── */
+  .cert-section__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .cert-section__inner {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .cert-logo-img {
+    display: block;
+    max-width: 240px;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .cert-logo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-alt);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    min-height: 140px;
+    text-align: center;
+  }
+
+  .cert-logo-placeholder__text {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  /* ── System components grid ── */
+  .components-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .components-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .components-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .component-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .component-card__name {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .component-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Feature cards (upsell) ── */
+  .feature-card {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  .feature-card__name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+  }
+
+  .feature-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Product lines (siding) ── */
+  .product-lines {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .product-lines {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .product-line__name {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .product-line__desc {
+    margin-bottom: var(--space-2);
+  }
+
+  /* ── Process steps (hail & storm) ── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .process-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process-steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    position: relative;
+  }
+
+  .process-step__number {
+    width: 48px;
+    height: 48px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .process-step__headline {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .process-step__body {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Callout boxes ── */
+  .callout-box {
+    background: var(--color-bg-alt);
+    border-left: 4px solid var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: var(--space-6) var(--space-8);
+    max-width: 760px;
+  }
+
+  .callout-box__text {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+  }
+
+  .urgency-box {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-8);
+    max-width: 760px;
+  }
+
+  .urgency-box__icon {
+    font-size: var(--text-2xl);
+    flex-shrink: 0;
+    color: var(--color-warning);
+  }
+
+  .urgency-box__text {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Years in Business",
+    "value": 10,
+    "suffix": ""
+  },
+  {
+    "label": "Roofs Completed",
+    "value": 1500,
+    "suffix": "+"
+  },
+  {
+    "label": "Google Reviews",
+    "value": 100,
+    "suffix": ""
+  },
+  {
+    "label": "Star Rating",
+    "value": 4.9,
+    "suffix": "★",
+    "decimals": 1
+  }
+]

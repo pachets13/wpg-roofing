@@ -1,0 +1,245 @@
+---
+import site from '../data/site.json';
+import services from '../data/services.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="container footer__grid">
+
+    <!-- Column 1: Brand -->
+    <div class="footer__col">
+      <a href={`${base}/`} class="footer__logo-link" aria-label="WPG Roofing — home">
+        <span class="footer__wordmark">
+          <span class="footer__wordmark-wpg">WPG</span> Roofing
+        </span>
+      </a>
+      <p class="footer__blurb">
+        Your trusted exterior specialists since 2015. Not a franchise. Not a call centre.
+        A local crew that shows up, does the work right, and backs it with a written warranty.
+      </p>
+      <ul class="footer__creds" role="list" aria-label="Certifications">
+        <li>Premium Shingle Manufacturer Certified</li>
+        <li>Authorized Membrane Applicator</li>
+        <li>Licensed Contractor · Fully Insured</li>
+        <li>$5M Liability Insurance</li>
+      </ul>
+    </div>
+
+    <!-- Column 2: Services + Company -->
+    <div class="footer__col">
+      <h3 class="footer__heading">Services</h3>
+      <ul role="list" class="footer__links">
+        {services.map(s => (
+          <li><a href={`${base}/${s.slug}`}>{s.navLabel}</a></li>
+        ))}
+      </ul>
+      <h3 class="footer__heading" style="margin-top: var(--space-6);">Company</h3>
+      <ul role="list" class="footer__links">
+        <li><a href={`${base}/why-us`}>Why WPG Roofing</a></li>
+        <li><a href={`${base}/testimonials`}>Testimonials</a></li>
+        <li><a href={`${base}/contact`}>Contact</a></li>
+        <li><a href={`${base}/quote`}>Get Free Quote</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact -->
+    <div class="footer__col">
+      <h3 class="footer__heading">Contact</h3>
+      <address class="footer__address" style="font-style: normal;">
+        <p>{site.address.street}</p>
+        <p>{site.address.city}, {site.address.province} {site.address.postal}</p>
+      </address>
+      <a href={site.phoneHref} class="footer__phone">{site.phone}</a>
+      <p class="footer__hours">{site.hours}</p>
+
+      {(site.social.facebook || site.social.instagram) && (
+        <div class="footer__social" aria-label="Social media">
+          {site.social.facebook && (
+            <a href={site.social.facebook} aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+              <svg aria-hidden="true" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/>
+              </svg>
+            </a>
+          )}
+          {site.social.instagram && (
+            <a href={site.social.instagram} aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+              <svg aria-hidden="true" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>© {new Date().getFullYear()} {site.companyName}. All rights reserved.</p>
+      <p class="footer__tagline">"{site.tagline}"</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-bg-dark);
+    color: rgba(255,255,255,0.75);
+    margin-top: auto;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    padding-block: var(--space-16);
+  }
+
+  @media (min-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+
+  .footer__logo-link {
+    display: inline-block;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: rgba(255,255,255,0.9);
+    line-height: 1;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+  }
+
+  .footer__logo-link:hover .footer__wordmark {
+    color: var(--color-white);
+  }
+
+  .footer__wordmark-wpg {
+    font-weight: 900;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-white);
+  }
+
+  .footer__blurb {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer__creds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer__creds li::before {
+    content: '✓ ';
+    color: var(--color-accent);
+  }
+
+  .footer__heading {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer__links a {
+    font-size: var(--text-sm);
+    color: rgba(255,255,255,0.7);
+    transition: color var(--transition-fast);
+  }
+
+  .footer__links a:hover {
+    color: var(--color-white);
+  }
+
+  .footer__address {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: rgba(255,255,255,0.65);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer__phone {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: var(--space-2);
+    transition: color var(--transition-fast);
+  }
+
+  .footer__phone:hover {
+    color: var(--color-accent);
+  }
+
+  .footer__hours {
+    font-size: var(--text-sm);
+    color: rgba(255,255,255,0.5);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__social {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .footer__social a {
+    color: rgba(255,255,255,0.5);
+    transition: color var(--transition-fast);
+  }
+
+  .footer__social a:hover {
+    color: var(--color-white);
+  }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-block: var(--space-5);
+  }
+
+  .footer__bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: rgba(255,255,255,0.35);
+  }
+
+  @media (min-width: 768px) {
+    .footer__bottom-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .footer__tagline {
+    font-style: italic;
+  }
+</style>

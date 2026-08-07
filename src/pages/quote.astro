@@ -1,0 +1,404 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBadgeRow from '../components/TrustBadgeRow.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+
+// NOTE: site.formspreeId is currently "TODO_REPLACE_WITH_FORMSPREE_ID".
+// The form will not submit until the client provides a real Formspree form ID.
+// To activate: sign up at formspree.io, create a form, and replace the value
+// in src/data/site.json → "formspreeId".
+const formAction = `https://formspree.io/f/${site.formspreeId}`;
+---
+
+<BaseLayout
+  title="Get a Free Quote | WPG Roofing"
+  description="Request a free, no-pressure roofing quote from WPG Roofing. Your trusted exterior specialists since 2015. Shingle, flat, eavestrough, siding, and more."
+>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="quote-hero" aria-label="Page hero">
+    <div class="quote-hero__bg" aria-hidden="true"></div>
+    <div class="container quote-hero__content">
+      <span class="eyebrow eyebrow--light">Free Assessment · No Obligation</span>
+      <h1 class="quote-hero__headline">Get Your Free Quote</h1>
+      <p class="quote-hero__subhead">
+        Tell us about your project and we'll get back to you within one business day.
+        No pressure, no inflated scopes — just a straight answer about what your home needs.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FORM + SIDEBAR
+  ═══════════════════════════════════════════════ -->
+  <section class="section section--lg quote-section" aria-label="Quote request form">
+    <div class="container">
+      <div class="quote-layout">
+
+        <!-- Form column -->
+        <div class="quote-form-wrap reveal">
+          <!--
+            IMPORTANT: This form posts to Formspree.
+            formspreeId in site.json is currently a placeholder.
+            The form will not actually submit until replaced with a real ID.
+          -->
+          <form
+            class="quote-form"
+            action={formAction}
+            method="POST"
+            novalidate
+            aria-label="Quote request form"
+          >
+            <!-- Honeypot field for spam protection — hidden from real users -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+
+            <!-- Formspree subject line -->
+            <input type="hidden" name="_subject" value="New Quote Request — WPG Roofing Website" />
+
+            <div class="form-group">
+              <label class="form-label" for="name">
+                Your Name <span class="form-required" aria-label="required">*</span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="name"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Jane Smith"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">
+                  Phone Number <span class="form-required" aria-label="required">*</span>
+                </label>
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  autocomplete="tel"
+                  placeholder="204-555-1234"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">
+                  Email <span class="form-required" aria-label="required">*</span>
+                </label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="jane@example.com"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="service">
+                Service Type <span class="form-required" aria-label="required">*</span>
+              </label>
+              <select class="form-input form-select" id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                {services.map(s => (
+                  <option value={s.slug}>{s.name}</option>
+                ))}
+                <option value="not-sure">Not Sure — Need Assessment</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address">
+                Home Address or General Area
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="address"
+                name="address"
+                autocomplete="street-address"
+                placeholder="e.g. 123 Main St, or just your neighbourhood"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">
+                Describe Your Project
+              </label>
+              <textarea
+                class="form-input form-textarea"
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell us what's going on. When did you notice the issue? Any urgency?"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="referral">
+                How Did You Hear About Us?
+              </label>
+              <select class="form-input form-select" id="referral" name="referral">
+                <option value="" disabled selected>Select one…</option>
+                <option value="google">Google Search</option>
+                <option value="google-maps">Google Maps</option>
+                <option value="referral">Friend or Neighbour Referral</option>
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="yard-sign">Yard Sign / Saw a Job Nearby</option>
+                <option value="returning">Returning Customer</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg form-submit">
+              Send My Request →
+            </button>
+          </form>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="quote-sidebar reveal" style="--delay: 120ms" aria-label="Contact alternatives">
+          <div class="sidebar-card">
+            <h2 class="sidebar-card__heading">Prefer to Call?</h2>
+            <p class="sidebar-card__body">
+              You'll reach someone who actually knows roofing — not a call centre.
+            </p>
+            <a href={site.phoneHref} class="btn btn--primary" style="width: 100%; justify-content: center; margin-top: var(--space-4);">
+              {site.phone}
+            </a>
+            <p class="sidebar-card__hours">{site.hours}</p>
+          </div>
+
+          <div class="sidebar-reassurance">
+            <ul role="list" class="reassurance-list">
+              <li class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true">✓</span>
+                No pressure, no obligation
+              </li>
+              <li class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true">✓</span>
+                Reply within one business day
+              </li>
+              <li class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true">✓</span>
+                Free assessment — we come to you
+              </li>
+              <li class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true">✓</span>
+                Written quote, no surprises
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       TRUST ROW
+  ═══════════════════════════════════════════════ -->
+  <TrustBadgeRow variant="light" />
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .quote-hero {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .quote-hero__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, #302A26 50%, var(--color-bg-dark) 100%);
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .quote-hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-16) var(--space-12);
+    max-width: 640px;
+  }
+
+  .quote-hero__headline {
+    color: var(--color-white);
+    margin-bottom: var(--space-5);
+  }
+
+  .quote-hero__subhead {
+    font-size: var(--text-lg);
+    color: rgba(255,255,255,0.8);
+    line-height: var(--leading-relaxed);
+    max-width: 520px;
+  }
+
+  /* ── Two-column layout ── */
+  .quote-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .quote-layout {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  /* ── Form ── */
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 540px) {
+    .form-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .form-required {
+    color: var(--color-accent);
+  }
+
+  .form-input {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-white);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    width: 100%;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+  }
+
+  .form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-4) center;
+    padding-right: var(--space-10);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: var(--leading-relaxed);
+  }
+
+  .form-submit {
+    align-self: flex-start;
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 480px) {
+    .form-submit {
+      width: auto;
+    }
+  }
+
+  /* ── Sidebar ── */
+  .sidebar-card {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-card__heading {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+
+  .sidebar-card__body {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .sidebar-card__hours {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-3);
+    text-align: center;
+  }
+
+  /* ── Reassurance list ── */
+  .reassurance-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .reassurance-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .reassurance-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+</style>

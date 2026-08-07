@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "TODO — Client Name",
+    "neighborhood": "Oakwood",
+    "rating": 5,
+    "service": "shingle-roofing",
+    "text": "TODO — Replace with real testimonial text pulled from Google Reviews. Ask client to provide 10–15 favorites."
+  },
+  {
+    "id": 2,
+    "name": "TODO — Client Name",
+    "neighborhood": "Maple Heights",
+    "rating": 5,
+    "service": "flat-roofing",
+    "text": "TODO — Replace with real testimonial text."
+  },
+  {
+    "id": 3,
+    "name": "TODO — Client Name",
+    "neighborhood": "Cedar Grove",
+    "rating": 5,
+    "service": "shingle-roofing",
+    "text": "TODO — Replace with real testimonial text."
+  }
+]
